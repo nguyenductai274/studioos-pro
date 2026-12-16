@@ -56,6 +56,9 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 (lệnh thứ nhất cho `SESSION_SECRET`, lệnh thứ hai cho `TOKEN_ENCRYPTION_KEY`).
 
 ### 2.4. Cài đặt & khởi tạo
+> **Lỗi `npm.ps1 cannot be loaded because running scripts is disabled`?** PowerShell đang chặn script. Chạy một lần
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` (gõ `Y` để xác nhận), hoặc dùng `npm.cmd` / `npx.cmd` thay cho `npm` / `npx`, hoặc dùng Command Prompt (cmd).
+
 ```powershell
 npm install
 ```
