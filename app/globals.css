@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 244 246 250;
+  --panel: 255 255 255;
+  --panel2: 241 244 249;
+  --line: 222 227 236;
+  --fg: 15 23 42;
+  --muted: 100 116 139;
+}
+.dark {
+  --bg: 8 12 20;
+  --panel: 14 20 32;
+  --panel2: 20 28 44;
+  --line: 34 45 66;
+  --fg: 230 236 245;
+  --muted: 138 152 176;
+}
+html, body { background: rgb(var(--bg)); color: rgb(var(--fg)); }
+body { font-feature-settings: "tnum" 1; }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+  main { padding: 0 !important; }
+}

@@ -1,0 +1,48 @@
+# Chạy: docker compose up -d --build   ·   Seed lần đầu: docker compose run --rm app npm run db:seed
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: studioos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-studioos}
+      POSTGRES_DB: studioos
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studioos"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://studioos:${POSTGRES_PASSWORD:-studioos}@db:5432/studioos?schema=public
+    ports:
+      - "3000:3000"
+    volumes:
+      - backups:/app/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://studioos:${POSTGRES_PASSWORD:-studioos}@db:5432/studioos?schema=public
+    command: ["npm", "run", "worker"]
+    volumes:
+      - backups:/app/backups
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        condition: service_started
+
+volumes:
+  pgdata:
+  backups:
